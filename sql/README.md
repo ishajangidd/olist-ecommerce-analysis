@@ -1,32 +1,26 @@
 # SQL
 
-MySQL queries against the Olist e-commerce dataset.
+Twelve queries that walk through the marketplace top to bottom: how big is the business, where does the money come from, and are customers happy.
 
-## Files
+## The questions, answered in order
 
-### `olist_ecommerce_analytics.sql`
+| # | Question | What the query returns |
+|---|----------|------------------------|
+| 1 | How big is the business? | Total orders and total revenue |
+| 2 | What does an average order look like? | Revenue per order |
+| 3 | Where is the money coming from? | Revenue by city, sorted |
+| 4 | Where is the demand coming from? | Top 5 cities by order volume |
+| 5 | Is revenue seasonal? | Revenue by year and month |
+| 6 | Which products carry sales? | Top 5 product IDs by sales value |
+| 7 | Which categories carry revenue? | Sales by category |
+| 8 | Which categories are most profitable? | Top 5 categories by revenue |
+| 9 | Are we delivering reliably? | Order count by status |
+| 10 | How fast do we ship? | Average delivery time in days |
+| 11 | Are customers happy? | Average review score |
+| 12 | What's the good/bad split? | Customers grouped by review >= 4 |
 
-Twelve analytical queries on the `ecommerce` schema, run against an `orders` table (joined fields: order_id, payment_value, city, year, month, product_id, product_price, product_category, order_status, no_of_days) and a `reviews` table (review_score).
+The first six questions size the marketplace. The next two narrow down to product mix. The last four switch to operations and customer experience — the pieces that decide whether the topline holds up next quarter.
 
-| # | Query | Output |
-|---|-------|--------|
-| 1 | Total business performance | Total orders and total revenue |
-| 2 | Average order value | Revenue per order |
-| 3 | Revenue by city | Revenue per city, sorted |
-| 4 | Top 5 cities by orders | Highest-volume cities |
-| 5 | Monthly revenue trend | Revenue per year-month |
-| 6 | Top 5 products by sales | Best-selling product IDs |
-| 7 | Sales by product category | Revenue per category |
-| 8 | Top 5 categories by revenue | Most profitable categories |
-| 9 | Order status distribution | Count per status |
-| 10 | Delivery performance | Average delivery days |
-| 11 | Customer satisfaction score | Average review score |
-| 12 | Satisfaction segmentation | Good (>=4) vs Bad split |
+## Schema notes
 
-## Run
-
-```sql
-mysql -u <user> -p ecommerce < olist_ecommerce_analytics.sql
-```
-
-The `order_id` column is referenced as `` `ï»¿order_id` `` because the source CSV had a UTF-8 BOM that survived import. Re-import with the BOM stripped to clean this up.
+Queries run against an `ecommerce` database with two tables: `orders` (order, payment, location, product, status, delivery fields) and `reviews` (review_score). The `` `ï»¿order_id` `` quoting works around a UTF-8 BOM left over from the source CSV import.
