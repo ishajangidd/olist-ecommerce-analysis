@@ -1,0 +1,18 @@
+# Tableau lock/recovery files
+*.twbr
+~*.twb*
+
+# Power BI lock files
+*.pbix.lock
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Claude Code workspace
+.claude/
